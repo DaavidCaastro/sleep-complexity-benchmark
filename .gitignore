@@ -1,0 +1,8 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+results/*.csv.gz
+mne_data/
+.venv/
+docs/GUIA.md
