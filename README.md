@@ -4,8 +4,7 @@
 
 A reproducible, open benchmark of popular EEG markers of consciousness
 (Lempel-Ziv complexity, permutation entropy, spectral exponent, spectral entropy)
-on **real overnight EEG** from the public [Sleep-EDF database](https://physionet.org/content/sleep-edfx/),
-run across a *multiverse* of reasonable analysis pipelines.
+on **real overnight EEG** from the public [Sleep-EDF database](https://physionet.org/content/sleep-edfx/)
 
 > Status: v0.1 — code, tests and pilot results (5 subjects).
 
@@ -17,11 +16,9 @@ Consciousness researchers increasingly use signal-complexity measures as markers
 state: they drop in deep sleep and anaesthesia and rise in wakefulness
 (e.g. the Perturbational Complexity Index, Casali et al., 2013). These measures quantify
 *structure in a signal as seen by an external observer*. Whether that structure is information
-*for the brain itself* is a different question, one raised sharply by Peter U. Tse's view that
-information only exists relative to a system that decodes and uses it.
+*for the brain itself* is a different question, information only exists relative to a system that decodes and uses it.
 
-This project does not try to settle that debate. It asks two concrete, testable questions
-that any marker must pass before it can carry theoretical weight:
+This project asks two concrete, testable questions that any marker must pass before it can carry theoretical weight:
 
 1. **Separability** — does the marker separate wakefulness from deep (N3) sleep in every subject?
 2. **The REM test** — in REM sleep the body is asleep but dreaming brings experience back.
@@ -63,10 +60,6 @@ scbench run --subjects 0 1 2 3 4         # downloads ~50 MB per subject from Phy
 scbench figures
 scbench run --subjects 0 1 2 3 4 --channel Pz-Oz --out results/pz-oz   # posterior channel
 ```
-
-> **Windows:** if Python crashes with `Windows fatal exception: code 0xc06d007f`, another Python
-> installation's maths libraries are being loaded. Activate the environment first
-> (`conda activate scbench`) or prefix commands with `conda run -n scbench`.
 
 Outputs in `results/`:
 
@@ -124,9 +117,6 @@ spectral_exponent(eeg_epoch, sfreq=100)    # slope of the log-log spectrum, 30-4
 4. **Frontal recordings break the simple spectral measures.** Ocular activity inflates
    low-frequency power during wake, so the delta baseline and spectral entropy stop ordering the
    stages sensibly on Fpz-Cz (REM index > 1). On Pz-Oz they behave normally.
-
-Next steps: all subjects in the cassette study, regression against age, and an explicit
-ocular-artefact control.
 
 ## Limitations
 
